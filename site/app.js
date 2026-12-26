@@ -155,3 +155,8 @@ try{ar=localStorage.fcLanguage==='ar'}catch{}
 language()
 
 if(location.hash==='#journey')$('#experience').scrollIntoView()
+
+const heroSection=$('.hero')
+new IntersectionObserver(([entry])=>{
+ heroSection.classList.toggle('paused',!entry.isIntersecting)
+}).observe(heroSection)

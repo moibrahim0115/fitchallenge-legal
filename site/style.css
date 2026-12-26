@@ -110,3 +110,10 @@ html{scroll-padding-top:67px}
 .deck{grid-row:1/6}
 [dir=rtl] #tour-title{font-size:3.1vw}
 }
+.deck{isolation:isolate}
+.focus{position:relative;z-index:1}
+.side{transition:opacity .22s,filter .22s}
+.art canvas{mask-image:linear-gradient(90deg,transparent 27%,black 54%)}
+@media(max-width:760px){.art canvas{mask-image:none}}
+@media(prefers-reduced-motion:reduce){.art canvas{display:none}}
+.show{overflow:clip}

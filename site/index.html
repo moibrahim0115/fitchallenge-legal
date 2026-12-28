@@ -1,6 +1,6 @@
 <!doctype html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#040b08">
-<title>FitChallenge — Own your next 30 days</title>
+<title>FitChallenge — Inside the training engine</title>
 <meta name="description" content="Train at home or in the gym with a 30-day plan that adapts to your effort. Try FitChallenge on Android.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FitChallenge">
@@ -9,30 +9,118 @@
 <meta property="og:image" content="https://moibrahim0115.github.io/fitchallenge-legal/site/coach-preview.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Inside the FitChallenge training engine.">
-<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="duo.webp"><link rel="stylesheet" href="style.css?v=road1">
+<link rel="icon" href="mark.svg"><link rel="preload" as="font" type="font/woff2" href="inter-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="core.webp"><link rel="stylesheet" href="style.css?v=brainnav2">
 <link rel="stylesheet" href="../legal.css?v=tabs2">
 </head><body id="top">
+<div id="fc-intro" aria-hidden="true" dir="ltr" hidden>
+ <div class="intro-lockup">
+  <svg viewBox="0 0 47 32" aria-hidden="true" focusable="false">
+   <path d="M11 0h10L10 32H0z"/><path d="M24 0h10L23 32H13z"/><path d="M37 0h10L36 32H26z"/>
+  </svg>
+  <span><em>Fit</em>Challenge</span>
+ </div>
+</div>
+<script>
+(() => {
+ const layer=document.getElementById('fc-intro')
+ const nav=window.performance?.getEntriesByType?.('navigation')[0]
+ if ((location.hash && location.hash!=='#top') || nav?.type==='back_forward') {layer.remove();return}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ layer.hidden=false
+ const events=['pointerdown','keydown','wheel','touchstart','pagehide']
+ let done=false
+ function finish(event){
+  if(done)return
+  done=true
+  events.forEach(t=>removeEventListener(t,finish))
+  if(event||reduced){layer.remove();return}
+  layer.classList.add('intro-ready')
+  setTimeout(()=>layer.remove(),260)
+ }
+ events.forEach(t=>addEventListener(t,finish,{passive:true}))
+ const entrance=new Promise(resolve=>setTimeout(resolve,reduced?0:870))
+ const hero=new Promise(resolve=>document.addEventListener('DOMContentLoaded',()=>{
+  const art=document.querySelector('.hero .mind')
+  if(art?.decode)art.decode().then(resolve,resolve)
+  else resolve()
+ },{once:true}))
+ Promise.all([entrance,hero]).then(()=>finish())
+ setTimeout(()=>finish(),2200)
+})()
+</script>
 <header><div class="wrap bar">
 <a class="brand" href="#top" dir="ltr"><img src="mark.svg" alt=""><em>Fit</em>Challenge</a>
-<nav id="links"><a href="#method" data-ar="طريقة التمرين">How it works</a><a href="#experience" data-ar="جولة في التطبيق">App tour</a><a href="#journey" data-ar="رحلتك">Your journey</a><a href="#core" data-ar="مخّ المدرب">Coach logic</a><a href="#future" data-ar="اللي جاي">What’s next</a><a href="#membership" data-ar="الاشتراك">Membership</a>
-<a href="../terms.html" data-legal data-ar="الشروط">Terms</a>
-<a href="../privacy.html" data-legal data-ar="الخصوصية">Privacy</a></nav>
+<nav id="links">
+<a class="priority" href="#core"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6-.1A4 4 0 0 0 4 12a4.3 4.3 0 0 0 2 7 3.2 3.2 0 0 0 6-1.4V5Zm0 0a3 3 0 0 1 6-.1A4 4 0 0 1 20 12a4.3 4.3 0 0 1-2 7 3.2 3.2 0 0 1-6-1.4M6 5v2m12-2v2M5 12h1a3 3 0 0 0 3-3m10 3h-1a3 3 0 0 1-3-3m-6 6a3 3 0 0 1 3 3 3 3 0 0 1 3-3"/></svg><span data-ar="مخّ المدرب">Coach engine</span></a>
+<a href="#experience" data-ar="التطبيق">App tour</a>
+<a href="#future" data-ar="اللي جاي">What’s next</a>
+<a href="#membership" data-ar="الاشتراك">Membership</a>
+<div class="extras">
+ <button type="button" id="extra-toggle" aria-expanded="false" aria-controls="extra-links"><span data-ar="المزيد">More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+ <div id="extra-links">
+  <a href="#method" data-ar="طريقة التمرين">How it works</a>
+  <a href="#journey" data-ar="رحلتك">Your journey</a>
+  <a href="../terms.html" data-legal data-ar="الشروط">Terms</a>
+  <a href="../privacy.html" data-legal data-ar="الخصوصية">Privacy</a>
+ </div>
+</div></nav>
 <div class="row"><button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg><span>العربية</span></button>
 <a class="btn small" href="https://play.google.com/store/apps/details?id=app.fitchallenge.thirty"><span data-ar="حمّل التطبيق">Get the app</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div></header>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></div><div class="readline" aria-hidden="true"></div></header>
 <main>
 <section class="hero" data-slide="0">
-<div class="art" aria-hidden="true"><img class="duo" src="duo.webp" alt="" fetchpriority="high"><canvas></canvas><img class="solo male" src="forge-front.webp" alt=""><img class="solo female" src="bloom-front.webp" alt=""></div>
+<div class="art" aria-hidden="true"><img class="duo mind" src="core.webp" alt="" fetchpriority="high"><canvas></canvas><img class="solo male" src="forge-front.webp" alt=""><img class="solo female" src="bloom-front.webp" alt=""></div>
 <div class="wrap stage"><div class="copy" aria-live="polite">
 <div class="tag"><img src="mark.svg" alt=""><span id="topic">30-day fitness challenge</span></div>
-<h1>Own your<br><em>next 30.</em></h1>
-<p id="lead">A personal coach and a training plan that adapts to your effort, at home or in the gym.</p>
-<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=app.fitchallenge.thirty"><span data-ar="جرّب ٧ أيام مجانًا">Start 7-day free trial</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<a class="tour" href="#experience"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span data-ar="شوف التطبيق">Explore the app</span></a></div>
+<h1>The coach<br><em>at the core.</em></h1>
+<p id="lead">Your sets, effort and recovery shape the next workout in your 30-day plan, at home or in the gym.</p>
+<div class="actions"><a class="btn" href="#example"><span data-ar="جرّب قرار المدرب">Try the example</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+<a class="tour" href="https://play.google.com/store/apps/details?id=app.fitchallenge.thirty"><span data-ar="جرّب ٧ أيام مجانًا">7-day free trial</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
 <small data-ar="متاح على أندرويد عبر Google Play">Available on Android via Google Play</small></div>
-<div class="base"><a href="#method" class="down"><i>↓</i><span data-ar="اكتشف المزيد">Scroll to explore</span></a>
+<div class="base"><a href="#core" class="down"><i>↓</i><span data-ar="اكتشف المزيد">Scroll to explore</span></a>
 <div class="slider" dir="ltr"><b id="count">01</b><div class="track"><div></div></div>03<button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
 </div></section>
+<section id="core" aria-labelledby="core-title">
+ <div class="wrap">
+  <div class="core-pair">
+   <div class="core-text">
+    <div class="tag"><img src="mark.svg" alt=""><span data-ar="مخّ المدرب">Inside the coach</span></div>
+    <h2 id="core-title"><span data-ar="المدرب بياخد">How does your</span><br><em data-ar="قراره إزاي؟">coach decide?</em></h2>
+    <p data-ar="بنينا مخّ المدرب في FitChallenge من معادلات وقواعد خاصة بالتمرين. بتربط المجموعات والتكرارات اللي خلّصتها بتقييمك للمجهود، وبتاخد في الاعتبار نومك وأي ألم سجّلته.">We built the FitChallenge training engine from our own calculations and rules. It compares the sets and reps you completed with your effort rating and takes your reported sleep and pain into account.</p>
+    <p data-ar="المحرّك ده هو اللي بيقرّر يزوّد الحمل أو يثبّته أو يخفّفه. القرار حاليًا مش محتاج نموذج ذكاء اصطناعي جاهز.">This engine decides when to increase, hold or reduce your training load. It makes those decisions without relying on a pre-trained AI model.</p>
+    <a class="core-more" href="#example"><span data-ar="جرّب تغيّر عامل واحد">Try changing one input</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+   </div>
+   <img class="core-photo" alt="" src="signals.webp" width="1254" height="1254" loading="lazy" decoding="async">
+  </div>
+  <div class="core-pair core-demo" id="example">
+   <div class="core-text">
+    <div class="tag"><img src="mark.svg" alt=""><span data-ar="مثال توضيحي">Interactive example</span></div>
+    <h3 id="case-title" data-ar="نفس العدد. نفس القرار؟">Same numbers. Same call?</h3>
+    <p data-ar="سجّلت ٢٢ مجموعة من أصل ٢٥. دي نسبة المجموعات اللي خلّصتها، ومختلفة عن التزامك بأيام الخطة.">You logged 22 of 25 sets. This measures the share of sets completed, separately from how many training days you logged.</p>
+    <div class="core-math"><span data-ar="إتمام المجموعات">Sets completed</span><bdi dir="ltr">22 ÷ 25 = <em>88%</em></bdi></div>
+    <div class="core-bars" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <fieldset class="core-choices">
+     <legend data-ar="إيه اللي خلّاك توقّف؟">Why did you stop?</legend>
+     <div>
+      <button type="button" aria-pressed="true" aria-controls="case-result" data-ar="الوقت خلص">I ran out of time</button>
+      <button type="button" aria-pressed="false" aria-controls="case-result" data-ar="حسّيت بألم في المفصل">I felt joint pain</button>
+     </div>
+    </fieldset>
+    <div id="case-result" role="status" aria-live="polite" aria-atomic="true">
+     <div><strong data-ar="الحمل يفضل ثابت">Hold the load</strong>
+     <p data-ar="في المثال ده، المجموعات ناقصة ومفيش ألم مسجّل. المدرب بيثبّت الحمل عشان تكمّل نفس الهدف المرة الجاية.">In this example, some sets are missing and no pain was reported. The coach keeps the load steady so you can try the same target next time.</p></div>
+     <div hidden><strong data-ar="التعافي له الأولوية">Prioritize recovery</strong>
+     <p data-ar="نسبة الإنجاز لسه ٨٨٪. تسجيل ألم المفصل بيوقف زيادة الحمل، والمدرب بيوجّهك لخطة التعافي.">You still completed 88% of the sets. The joint pain report blocks any increase in load and the coach points you toward recovery.</p></div>
+    </div>
+    <details class="core-detail">
+     <summary data-ar="إزاي الالتزام يبقى ١٠٠٪ مع إنك خلّصت ٨٨٪؟">How can 88% of sets still mean 100% adherence?</summary>
+     <p data-ar="لو حفظت جلساتك في الأيام الخمسة المستحقّة لحد النهارده، التزامك بالأيام ٥ من ٥، يعني ١٠٠٪. أمّا الـ٨٨٪ فبتقيس المجموعات اللي خلّصتها في الجلسة دي بس.">If you saved a session on each of the five days due so far, your adherence is 5 out of 5, or 100%. The 88% measures only the sets completed in this session.</p>
+    </details>
+   </div>
+   <img class="core-photo pair-image" alt="" src="duo.webp" width="1774" height="887" loading="lazy" decoding="async">
+  </div>
+ </div>
+</section>
 <section id="method" class="wrap block">
 <div class="tag"><img src="mark.svg" alt=""><span data-ar="طريقة التمرين">How it works</span></div>
 <h2 data-ar="خطة على مقاس يومك.">A plan that fits your day.</h2>
@@ -73,47 +161,6 @@
 <div class="viewerbar"><strong id="caption"></strong><button data-step="-1" class="turn">←</button><button data-step="1" class="turn">→</button><button id="zoom">+</button><button id="close" autofocus>×</button></div>
 <div class="pan"><img id="large" alt=""></div>
 </dialog>
-<section id="core" aria-labelledby="core-title">
- <div class="wrap">
-  <div class="core-pair">
-   <div class="core-text">
-    <div class="tag"><img src="mark.svg" alt=""><span data-ar="مخّ المدرب">Inside the coach</span></div>
-    <h2 id="core-title"><span data-ar="المدرب بياخد">How does your</span><br><em data-ar="قراره إزاي؟">coach decide?</em></h2>
-    <p data-ar="بنينا مخّ المدرب في FitChallenge من معادلات وقواعد خاصة بالتمرين. بتربط المجموعات والتكرارات اللي خلّصتها بتقييمك للمجهود، وبتاخد في الاعتبار نومك وأي ألم سجّلته.">We built the FitChallenge training engine from our own calculations and rules. It compares the sets and reps you completed with your effort rating and takes your reported sleep and pain into account.</p>
-    <p data-ar="المحرّك ده هو اللي بيقرّر يزوّد الحمل أو يثبّته أو يخفّفه. القرار حاليًا مش محتاج نموذج ذكاء اصطناعي جاهز.">This engine decides when to increase, hold or reduce your training load. It makes those decisions without relying on a pre-trained AI model.</p>
-    <a class="core-more" href="#example"><span data-ar="جرّب تغيّر عامل واحد">Try changing one input</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
-   </div>
-   <img class="core-photo" alt="" src="core.webp" width="1254" height="1254" loading="lazy" decoding="async">
-  </div>
-  <div class="core-pair core-demo" id="example">
-   <div class="core-text">
-    <div class="tag"><img src="mark.svg" alt=""><span data-ar="مثال توضيحي">Interactive example</span></div>
-    <h3 id="case-title" data-ar="نفس العدد. نفس القرار؟">Same numbers. Same call?</h3>
-    <p data-ar="سجّلت ٢٢ مجموعة من أصل ٢٥. دي نسبة المجموعات اللي خلّصتها، ومختلفة عن التزامك بأيام الخطة.">You logged 22 of 25 sets. This measures the share of sets completed, separately from how many training days you logged.</p>
-    <div class="core-math"><span data-ar="إتمام المجموعات">Sets completed</span><bdi dir="ltr">22 ÷ 25 = <em>88%</em></bdi></div>
-    <div class="core-bars" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <fieldset class="core-choices">
-     <legend data-ar="إيه اللي خلّاك توقّف؟">Why did you stop?</legend>
-     <div>
-      <button type="button" aria-pressed="true" aria-controls="case-result" data-ar="الوقت خلص">I ran out of time</button>
-      <button type="button" aria-pressed="false" aria-controls="case-result" data-ar="حسّيت بألم في المفصل">I felt joint pain</button>
-     </div>
-    </fieldset>
-    <div id="case-result" role="status" aria-live="polite" aria-atomic="true">
-     <div><strong data-ar="الحمل يفضل ثابت">Hold the load</strong>
-     <p data-ar="في المثال ده، المجموعات ناقصة ومفيش ألم مسجّل. المدرب بيثبّت الحمل عشان تكمّل نفس الهدف المرة الجاية.">In this example, some sets are missing and no pain was reported. The coach keeps the load steady so you can try the same target next time.</p></div>
-     <div hidden><strong data-ar="التعافي له الأولوية">Prioritize recovery</strong>
-     <p data-ar="نسبة الإنجاز لسه ٨٨٪. تسجيل ألم المفصل بيوقف زيادة الحمل، والمدرب بيوجّهك لخطة التعافي.">You still completed 88% of the sets. The joint pain report blocks any increase in load and the coach points you toward recovery.</p></div>
-    </div>
-    <details class="core-detail">
-     <summary data-ar="إزاي الالتزام يبقى ١٠٠٪ مع إنك خلّصت ٨٨٪؟">How can 88% of sets still mean 100% adherence?</summary>
-     <p data-ar="لو حفظت جلساتك في الأيام الخمسة المستحقّة لحد النهارده، التزامك بالأيام ٥ من ٥، يعني ١٠٠٪. أمّا الـ٨٨٪ فبتقيس المجموعات اللي خلّصتها في الجلسة دي بس.">If you saved a session on each of the five days due so far, your adherence is 5 out of 5, or 100%. The 88% measures only the sets completed in this session.</p>
-    </details>
-   </div>
-   <img class="core-photo" alt="" src="signals.webp" width="1254" height="1254" loading="lazy" decoding="async">
-  </div>
- </div>
-</section>
 <section id="future" aria-labelledby="future-title">
  <div class="wrap">
   <div class="future-head">
@@ -172,4 +219,4 @@
 </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top" dir="ltr"><img src="mark.svg" alt=""><em>Fit</em>Challenge</a><a href="../privacy.html" data-legal data-ar="سياسة الخصوصية">Privacy policy</a><a href="../terms.html" data-legal data-ar="شروط الاستخدام">Terms of Use</a><a href="https://play.google.com/store/apps/details?id=app.fitchallenge.thirty" data-ar="الدعم">Support</a><a href="#top" aria-label="Top">↑</a></footer>
-<script src="app.js?v=core1"></script><script data-embed src="../legal.js?v=tabs2"></script><script defer src="light.js?v=motion3"></script></body></html>
+<script src="app.js?v=brainnav2"></script><script data-embed src="../legal.js?v=tabs2"></script><script defer src="light.js?v=motion3"></script></body></html>

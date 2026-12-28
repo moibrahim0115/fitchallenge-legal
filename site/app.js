@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
 let ar=false,n=0,view=location.hash==='#journey'?3:0
 const slides=[
-[['30-day fitness challenge','Own your','next 30.','A personal coach and a training plan that adapts to your effort, at home or in the gym.'],['تحدّي اللياقة في ٣٠ يوم','٣٠ يوم','على طريقتك.','مدرب شخصي وخطة بتتغيّر حسب مجهودك، سواء بتتمرّن في البيت أو في الجيم.']],
+[['30-day fitness challenge','The coach','at the core.','Your sets, effort and recovery shape the next workout in your 30-day plan, at home or in the gym.'],['تحدّي اللياقة في ٣٠ يوم','مخّ المدرب','قلب كل تمرين.','كل مجموعة بتسجّلها وتقييمك للمجهود بيساعدوا المدرب يظبط تمرينك الجاي في البيت أو الجيم.']],
 [['Mr. Fit','Train at','your pace.','Rate each workout from 1 to 10. Your coach uses that feedback to adjust what comes next.'],['مستر فيت','اتمرّن','على مهلك.','قيّم مجهودك من ١ لـ١٠ بعد التمرين. المدرب بيستخدم تقييمك عشان يظبط التمرين الجاي.']],
 [['Miss Fit','Make time','for you.','Only have 10 minutes? Switch to a shorter session and keep your challenge going.'],['ميس فيت','وقت قليل؟','كمّلي التحدّي.','لو عندك ١٠ دقايق بس، اختاري تمرين أقصر وكمّلي التحدّي بتاعك.']]]
 const lowMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -77,6 +77,7 @@ function show(i){
  const old=view,token=++revision
  view=(i+screens.length)%screens.length
  all('.tab').forEach((el,j)=>el.setAttribute('aria-pressed',j===view))
+ requestHeader()
  const name=all('.tab span')[view].textContent
  const changed=old!==view
  const direction=changed?Math.sign(i-old):0
@@ -158,10 +159,64 @@ $('#lang').onclick=()=>{
  }
 }
 all('.tab').forEach((el,i)=>el.onclick=()=>select(i))
-function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
-$('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+const siteBar=$('body > header'),navMenu=$('#links'),mobileMenu=$('#menu'),extra=$('#extra-toggle')
+const mobileNav=matchMedia('(max-width:1050px)')
+function closeExtras(){extra.setAttribute('aria-expanded','false')}
+function menu(open){
+ navMenu.classList.toggle('open',open)
+ mobileMenu.setAttribute('aria-expanded',String(open))
+ closeExtras()
+}
+mobileMenu.onclick=()=>{
+ const open=!navMenu.classList.contains('open')
+ menu(open)
+ if(open)navMenu.querySelector('a').focus({preventScroll:true})
+}
+extra.onclick=()=>extra.setAttribute('aria-expanded',String(extra.getAttribute('aria-expanded')!=='true'))
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#menu,#extra-toggle'))menu(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ if(navMenu.classList.contains('open')){menu(false);mobileMenu.focus({preventScroll:true})}
+ else if(extra.getAttribute('aria-expanded')==='true'){closeExtras();extra.focus({preventScroll:true})}
+})
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('.extras'))closeExtras()
+ if(!e.target.closest('#links,#menu'))menu(false)
+})
+mobileNav.addEventListener('change',()=>menu(false))
+
+// A fixed header contracts without changing the height of the document.
+const areas=['core','method','experience','future','membership','policies'].map(id=>document.getElementById(id))
+const linksByArea=new Map(Array.from(navMenu.querySelectorAll('a:not([data-legal])'),a=>[a.hash.slice(1),a]))
+let navFrame=0,marked=''
+function renderHeader(){
+ navFrame=0
+ const y=Math.max(0,scrollY),extent=document.documentElement.scrollHeight-innerHeight
+ const limit=Math.min(200,innerHeight*.27)
+ let active='core'
+ for(const area of areas){
+  if(area.getBoundingClientRect().top<=limit)active=area.id
+ }
+ if(active==='experience'&&view===3)active='journey'
+ siteBar.classList.toggle('condensed',y>36)
+ siteBar.style.setProperty('--read',String(extent>0?Math.min(1,y/extent):0))
+ if(marked!==active){
+  linksByArea.get(marked)?.removeAttribute('aria-current')
+  linksByArea.get(active)?.setAttribute('aria-current','location')
+  for(const [name,a] of linksByArea)a.classList.toggle('parent-active',name==='experience'&&(active==='method'||active==='journey'))
+  extra.classList.toggle('in-view',active==='policies')
+  marked=active
+ }
+}
+function requestHeader(){
+ if(!navFrame)navFrame=requestAnimationFrame(renderHeader)
+}
+window.addEventListener('scroll',requestHeader,{passive:true})
+for(const type of ['resize','pageshow','fc-language','hashchange','load'])window.addEventListener(type,requestHeader)
+if('ResizeObserver' in window)new ResizeObserver(requestHeader).observe(document.body)
+requestHeader()
 all('a[href="#journey"],a[href="#experience"]').forEach(el=>el.onclick=e=>{
  e.preventDefault();show(el.hash==='#journey'?3:0);history.pushState(null,'',el.hash);$('#experience').scrollIntoView()
 })

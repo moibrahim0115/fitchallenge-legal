@@ -181,3 +181,13 @@ const heroSection=$('.hero')
 new IntersectionObserver(([entry])=>{
  heroSection.classList.toggle('paused',!entry.isIntersecting)
 }).observe(heroSection)
+
+// A fixed educational example. No personal data, inference, or storage.
+{
+ const options=all('.core-choices button')
+ const outcomes=all('#case-result > div')
+ options.forEach((button,i)=>button.addEventListener('click',()=>{
+  options.forEach((choice,j)=>choice.setAttribute('aria-pressed',String(i===j)))
+  outcomes.forEach((result,j)=>{result.hidden=i!==j})
+ }))
+}

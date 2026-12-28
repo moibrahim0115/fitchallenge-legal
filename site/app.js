@@ -134,6 +134,11 @@ for(const el of [$('.deck'),pan]){
 function language(){
  document.documentElement.dir=ar?'rtl':'ltr'
  document.documentElement.lang=ar?'ar':'en'
+ all('a[data-legal]').forEach(link=>{
+  const url=new URL(link.href)
+  url.searchParams.set('lang',document.documentElement.lang)
+  link.href=url.href
+ })
  $('#lang span').textContent=ar?'English':'العربية'
  all('[data-ar]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=ar?el.dataset.ar:el.dataset.en})
  for(const [id,label] of Object.entries({prev:['Previous','السابق'],next:['Next','التالي'],menu:['Menu','القائمة']}))$('#'+id).setAttribute('aria-label',label[+ar])
@@ -141,7 +146,16 @@ function language(){
 }
 $('#prev').onclick=()=>slide(-1)
 $('#next').onclick=()=>slide(1)
-$('#lang').onclick=()=>{ar=!ar;language();try{localStorage.fcLanguage=ar?'ar':'en'}catch{}}
+$('#lang').onclick=()=>{
+ ar=!ar
+ language()
+ try{localStorage.fcLanguage=ar?'ar':'en'}catch{}
+ const dest=new URL(location.href)
+ if(dest.searchParams.has('lang')){
+  dest.searchParams.set('lang',ar?'ar':'en')
+  try{history.replaceState(null,'',dest.href)}catch{}
+ }
+}
 all('.tab').forEach((el,i)=>el.onclick=()=>select(i))
 function menu(open){$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
 $('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
@@ -151,7 +165,13 @@ all('a[href="#journey"],a[href="#experience"]').forEach(el=>el.onclick=e=>{
  e.preventDefault();show(el.hash==='#journey'?3:0);history.pushState(null,'',el.hash);$('#experience').scrollIntoView()
 })
 window.onhashchange=()=>{if(['#journey','#experience'].includes(location.hash)){show(location.hash==='#journey'?3:0);$('#experience').scrollIntoView()}}
-try{ar=localStorage.fcLanguage==='ar'}catch{}
+const requestedLanguage=new URLSearchParams(location.search).get('lang')
+if(requestedLanguage==='ar'||requestedLanguage==='en'){
+ ar=requestedLanguage==='ar'
+ try{localStorage.fcLanguage=requestedLanguage}catch{}
+}else{
+ try{ar=localStorage.fcLanguage==='ar'}catch{}
+}
 language()
 
 if(location.hash==='#journey')$('#experience').scrollIntoView()

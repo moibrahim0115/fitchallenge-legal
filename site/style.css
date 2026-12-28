@@ -37,7 +37,7 @@ p{color:#bbc5c1;line-height:1.62}#lead{max-width:min(455px,40vw);font-size:clamp
 @media(max-width:760px){.stage{padding-top:26px}.copy{padding-bottom:min(103vw,580px)}}
 /* Keep section links clear of the persistent navigation */
 html{scroll-padding-top:83px}
-header{position:sticky;top:0;background:#040c09f7;box-shadow:0 5px 24px #0002}
+header{position:sticky;top:0;background:#040c09;box-shadow:0 5px 24px #0002}
 nav.open{max-height:calc(100dvh - 84px);overflow:auto}
 .show{background:radial-gradient(ellipse at 70% 50%,#12452a,#07150e 53%,#06100c);border-block:1px solid var(--edge);padding:40px 0}
 [dir=rtl] .show{background:radial-gradient(ellipse at 30% 50%,#12452a,#07150e 53%,#06100c)}
@@ -158,3 +158,39 @@ html{scroll-padding-top:67px}
 .membership-links a:hover,.membership-links a:focus-visible{color:var(--g);text-decoration-color:currentColor}
 footer.wrap{flex-wrap:wrap}
 @media(max-width:450px){.join .membership-links{gap:0 18px}footer.wrap{gap:12px 18px}}
+
+/* Compact global navigation with two addressable policy tabs. */
+@media(min-width:921px){
+ #links{gap:clamp(15px,1.65vw,30px)}
+ #links a{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+ #links a[aria-current]{color:var(--g);box-shadow:inset 0 -2px var(--g)}
+}
+@media(min-width:921px) and (max-width:1190px){
+ header .wrap{width:94%}
+ header .brand{font-size:21px}
+ header .brand img{width:28px;margin-right:6px}
+ header .row{gap:12px}
+ header .btn.small{font-size:13px;padding:0 14px;gap:7px}
+ #links{font-size:13px;gap:14px}
+}
+@media(max-width:1030px){
+ #menu{display:flex;justify-content:center;align-items:center;min-height:44px;min-width:44px}
+ #links{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow:auto;padding:8px 6vw 16px;background:#081710;gap:0;border-bottom:1px solid #274634;box-shadow:0 20px 38px #0006}
+ #links.open{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ #links a{display:flex;align-items:center;justify-content:center;min-height:51px;font-size:1rem;text-align:center}
+ #links a[data-legal]{margin-top:8px;border-radius:12px;color:#72ff9f;background:#102c1c}
+}
+@media(max-width:380px){#links a{font-size:.9rem}header .row{gap:5px}}
+@supports not (aspect-ratio:1){
+ #links a+a{margin-inline-start:14px}
+ #lang span,header .row>*+*{margin-inline-start:9px}
+}
+@media(max-width:380px){
+ #lang svg{display:none}
+ header .brand{font-size:clamp(16px,5vw,19px)}
+ header .brand img{width:1.35em}
+}
+@supports not (aspect-ratio:1){
+ .membership-links a{margin:0 9px}
+ footer.wrap a{margin:4px 8px}
+}

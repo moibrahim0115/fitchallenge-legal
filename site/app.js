@@ -134,15 +134,16 @@ for(const el of [$('.deck'),pan]){
 function language(){
  document.documentElement.dir=ar?'rtl':'ltr'
  document.documentElement.lang=ar?'ar':'en'
- all('a[data-legal]').forEach(link=>{
+ all('a[data-legal]:not([data-mounted])').forEach(link=>{
   const url=new URL(link.href)
   url.searchParams.set('lang',document.documentElement.lang)
   link.href=url.href
  })
  $('#lang span').textContent=ar?'English':'العربية'
- all('[data-ar]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=ar?el.dataset.ar:el.dataset.en})
+ all('[data-ar]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.textContent;el.textContent=ar?el.dataset.ar:el.dataset.en})
  for(const [id,label] of Object.entries({prev:['Previous','السابق'],next:['Next','التالي'],menu:['Menu','القائمة']}))$('#'+id).setAttribute('aria-label',label[+ar])
  slide(0);show(view)
+ dispatchEvent(new Event('fc-language'))
 }
 $('#prev').onclick=()=>slide(-1)
 $('#next').onclick=()=>slide(1)
